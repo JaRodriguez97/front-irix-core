@@ -1,0 +1,7 @@
+{
+  "name": "front-irix-core",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
