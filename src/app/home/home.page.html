@@ -1,20 +1,43 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Irix</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-button expand="block" (click)="takePhoto()" [disabled]="loading">
+    {{ loading ? 'Procesando...' : 'Tomar foto de placas' }}
+  </ion-button>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  @if(preview){
+  <div class="preview">
+    <img [src]="preview" alt="captura" />
   </div>
+  }
+
+  <div></div>
+
+  @if(plates.length){
+  <ion-list>
+    <ion-list-header>Placas detectadas</ion-list-header>
+    @for (p of plates; track $index) {
+    <ion-item>
+      {{ p.text }} (Confianza: {{ p.vehicle.score | number:'1.0-2' }})
+
+      @for (bb of p.vehicle.bbox; track $index) {
+      <small> {{ bb | number:'1.0-2'}} </small>
+      }
+      
+      <small>{{ p.vehicle.class }}</small>
+    </ion-item>
+    }
+  </ion-list>
+  }
+  <div></div>
+
+  @if(!plates.length && !loading){
+  <ion-text color="medium">
+    Toma una foto clara de la(s) placa(s) para comenzar.
+  </ion-text>
+  }
 </ion-content>
